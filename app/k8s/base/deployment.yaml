@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: polling-app
+  labels:
+    app: polling-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: polling-app
+  template:
+    metadata:
+      labels:
+        app: polling-app
+    spec:
+      containers:
+        - name: polling-app
+          image: polling-app:latest   # patched by overlays to correct image
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: ENV
+              value: "base"
